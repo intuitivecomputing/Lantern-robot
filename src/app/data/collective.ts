@@ -19,6 +19,7 @@ export const ROBOTS: CollectiveRobot[] = [
     // The HRI '26 paper cites https://lantern-website-iota.vercel.app/; keep
     // that address working (or redirecting here).
     { id: "lantern", name: "lantern", url: "https://intuitivecomputing.github.io/Lantern-robot/" },
+    { id: "plant", name: "plant", url: "https://intuitivecomputing.github.io/Plant-robot/" },
 ];
 
 /** This site's entry in ROBOTS. */
