@@ -148,7 +148,15 @@ const LazyPage = forwardRef<HTMLDivElement, { pageNum: number; src: string }>(fu
             className="relative bg-sheet"
         >
             {loaded ? (
-                <img src={src} alt={`Build guide page ${pageNum}`} className="block h-auto w-full" decoding="async" />
+                // Pages are 16:9 slides; the size holds their height while they load, so deep links land right.
+                <img
+                    src={src}
+                    alt={`Build guide page ${pageNum}`}
+                    width={1600}
+                    height={900}
+                    className="block h-auto w-full"
+                    decoding="async"
+                />
             ) : (
                 <div className="flex aspect-video w-full items-center justify-center font-mono text-[13px] text-label">
                     page {pageNum}
