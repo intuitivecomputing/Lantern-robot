@@ -5,14 +5,25 @@ import { CollectiveBar } from "./components/CollectiveBar";
 import { HomePage } from "./components/HomePage";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
+import { DOFU_PAPER_URL, DOFU_SUPPLEMENT_URL } from "./data/dofu";
 import { PAPER_TITLE } from "./data/project";
-import { pageForPath, pathForPage, type Page } from "./routes";
+import { DofuBuildGuidePage } from "./dofu/DofuBuildGuidePage";
+import { DofuHeader } from "./dofu/DofuHeader";
+import { DofuHomePage } from "./dofu/DofuHomePage";
+import { isDofuPage, pageForPath, pathForPage, type Page } from "./routes";
 
 const PAGE_TITLES: Record<Page, string> = {
   home: PAPER_TITLE,
   "build-guide": "Build guide — Lantern",
   bom: "Bill of materials — Lantern",
+  dofu: "Dofu: a mindfulness robot built on Lantern",
+  "dofu-build-guide": "Build guide — Dofu",
 };
+
+const DOFU_FOOTER_LINKS = [
+  { href: DOFU_PAPER_URL, label: "paper" },
+  { href: DOFU_SUPPLEMENT_URL, label: "supplementary materials" },
+];
 
 export default function App() {
   const [activePage, setActivePage] = useState<Page>(() =>
@@ -49,18 +60,33 @@ export default function App() {
     document.title = PAGE_TITLES[activePage];
   }, [activePage]);
 
+  const dofu = isDofuPage(activePage);
+
   return (
     <div className="min-h-screen bg-chrome font-serif text-ink">
-      <CollectiveBar />
-      <SiteHeader activePage={activePage} onPageChange={handlePageChange} />
+      {dofu ? (
+        <>
+          <CollectiveBar variant={{ name: "dofu", parentHref: pathForPage("home") }} />
+          <DofuHeader activePage={activePage} onPageChange={handlePageChange} />
+        </>
+      ) : (
+        <>
+          <CollectiveBar />
+          <SiteHeader activePage={activePage} onPageChange={handlePageChange} />
+        </>
+      )}
       {activePage === "home" ? (
         <HomePage onPageChange={handlePageChange} />
       ) : activePage === "build-guide" ? (
         <BuildGuidePage />
-      ) : (
+      ) : activePage === "bom" ? (
         <BillOfMaterialPage />
+      ) : activePage === "dofu" ? (
+        <DofuHomePage onPageChange={handlePageChange} />
+      ) : (
+        <DofuBuildGuidePage />
       )}
-      <SiteFooter />
+      {dofu ? <SiteFooter links={DOFU_FOOTER_LINKS} /> : <SiteFooter />}
     </div>
   );
 }

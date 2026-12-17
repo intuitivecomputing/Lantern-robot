@@ -34,6 +34,9 @@
     /* Lantern: backdrops sampled from its knit and paper exteriors. */
     --color-shell-yellow: #F4EBC4;
     --color-shell-butter: #FAF4DC;
+
+    /* Dofu, Lantern's variant at /dofu: its lilac wool. */
+    --color-shell-lilac: #ECE6F2;
 }
 
 @layer base {

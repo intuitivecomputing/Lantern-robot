@@ -17,6 +17,11 @@ npm run build -- --base="$BASE"
 # the app reads the URL, so aliases such as /bom still land on the page.
 cp "$OUT/index.html" "$OUT/build-guide.html"
 cp "$OUT/index.html" "$OUT/bill-of-materials.html"
+# Dofu, the Lantern variant: /dofu and /dofu/build-guide.
+mkdir -p "$OUT/dofu"
+cp "$OUT/index.html" "$OUT/dofu.html"
+cp "$OUT/index.html" "$OUT/dofu/index.html"
+cp "$OUT/index.html" "$OUT/dofu/build-guide.html"
 cp "$OUT/index.html" "$OUT/404.html"
 
 echo "GitHub Pages site written to $OUT/"

@@ -30,3 +30,17 @@ Values still to confirm are marked `TODO(release)` in `src/app/data/project.ts`.
 
 The HRI '26 paper cites https://lantern-website-iota.vercel.app/, so that address must keep working (or
 redirect here).
+
+## Variants
+
+A variant keeps Lantern's breathing mechanism and rebuilds the rest around one purpose. Each has its own paper,
+guide, and files, and lives on this site under its own path rather than as a volume of the open robot collective.
+The collective bar shows it as `vol. 02 · lantern / <variant>`.
+
+- **Dofu** (`/dofu`, `/dofu/build-guide`), the mindfulness robot from *Robots as Mindfulness Anchors* (HRI '27).
+  Its facts are in `src/app/data/dofu.ts` and `dofuBuildGuide.ts`, its pages in `src/app/dofu/`, and its files in
+  `public/dofu/`. The files come from the paper's supplementary folder (https://tinyurl.com/4ypnx4jk), except the
+  build guide, which is exported from `Dofu Robot Build Guide.pptx`. The code (315 MB) and the demo video stay on
+  Google Drive.
+
+`GuideReader.tsx` and `Appendix.tsx` are shared by Lantern's pages and the variants'.

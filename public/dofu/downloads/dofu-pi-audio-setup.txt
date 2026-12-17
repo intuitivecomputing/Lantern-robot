@@ -1,0 +1,71 @@
+1. Audio
+
+SETUP:
+sudo apt-get update
+sudo apt-get -y full-upgrade
+sudo apt-get -y install pigpio gpiod vim
+
+sudo raspi-config nonint do_i2c 0
+sudo raspi-config nonint do_i2s 0   # enables I²S overlays
+sudo raspi-config nonint do_i2c 0
+# UART optional:
+sudo raspi-config nonint do_serial 1  # “login shell over serial?” No, “enable serial port?” Yes
+
+sudo vim /boot/firmware/config.txt     # (older images: /boot/config.txt)
+
+# Keep I²S (VoiceHAT) audio:
+dtoverlay=googlevoicehat-soundcard
+
+# Disable analog audio so PWM is free for pigpio:
+dtparam=audio=off
+# Interfaces
+dtparam=i2c_arm=on
+dtparam=i2s=on
+enable_uart=1         # OK (don’t add uart0,ctsrts)
+
+sudo reboot
+
+aplay -l                      # should list the VoiceHAT device
+lsmod | grep -E 'bcm2835_i2s|voice'    # I²S stack present
+lsmod | grep snd_bcm2835 || echo "analog audio OFF ✅"
+
+sudo tee /etc/systemd/system/pigpiod-local.service >/dev/null <<'EOF'
+[Unit]
+Description=Pigpio daemon (PWM backend, foreground)
+After=network.target
+
+[Service]
+Type=simple
+# ensure analog audio (PWM user) is gone; don't fail if it's not present
+ExecStartPre=/bin/sh -c '/usr/sbin/modprobe -r snd_bcm2835 2>/dev/null || true'
+ExecStart=/usr/bin/pigpiod -t 0 -g -l -f
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# keep analog audio off across boots so PWM is free
+grep -q 'dtparam=audio=off' /boot/firmware/config.txt || \
+echo 'dtparam=audio=off' | sudo tee -a /boot/firmware/config.txt
+
+# disable the distro unit so it doesn't race with ours
+sudo systemctl disable --now pigpiod 2>/dev/null
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now pigpiod-local
+
+systemctl status pigpiod-local --no-pager
+ss -ltnp | grep 8888               # should show pigpiod listening
+pigs -a 127.0.0.1 hwver
+pigs s 12 1200
+pigs s 12 1000
+
+TEST
+On boot, run:
+pigs w 26 1
+
+proceed to run testing code eg:
+speaker-test -c 2 -twav -l 1 -D plughw:sndrpigooglevoi,0
+arecord -D hw:sndrpigooglevoi -f S32_LE -c 2 -r 16000 -V mono -v /dev/null

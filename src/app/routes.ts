@@ -1,4 +1,7 @@
-export type Page = "home" | "build-guide" | "bom";
+export type Page = "home" | "build-guide" | "bom" | "dofu" | "dofu-build-guide";
+
+/** Pages of Dofu, the Lantern variant served under /dofu. */
+export const isDofuPage = (page: Page): boolean => page === "dofu" || page === "dofu-build-guide";
 
 /**
  * The path the site is served under: "/" in dev and at a domain root, or a
@@ -14,6 +17,8 @@ const PATH_BY_PAGE: Record<Page, string> = {
     home: "/",
     "build-guide": "/build-guide",
     bom: "/bill-of-materials",
+    dofu: "/dofu",
+    "dofu-build-guide": "/dofu/build-guide",
 };
 
 const PAGE_BY_PATH: Record<string, Page> = {
@@ -25,6 +30,9 @@ const PAGE_BY_PATH: Record<string, Page> = {
     "/bom": "bom",
     "/bill-of-material": "bom",
     "/buildguide": "build-guide",
+    "/dofu": "dofu",
+    "/dofu/build-guide": "dofu-build-guide",
+    "/dofu/buildguide": "dofu-build-guide",
 };
 
 export const pathForPage = (page: Page): string => withBase(PATH_BY_PAGE[page]);

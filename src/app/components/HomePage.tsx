@@ -1,4 +1,4 @@
-import { useState, type MouseEvent } from "react";
+import type { MouseEvent } from "react";
 import {
     AFFILIATIONS,
     AUTHORS,
@@ -15,9 +15,11 @@ import {
     VENUE_SHORT,
     VIDEOS,
 } from "../data/project";
+import { DOFU_VENUE_PLACE, DOFU_VENUE_SHORT } from "../data/dofu";
 import { bomCategories, bomCategorySubtotal, bomLineCount, bomTotalCost } from "../data/billOfMaterials";
 import { BUILD_GUIDE_PAGES, BUILD_GUIDE_PDF_SIZE, BUILD_GUIDE_STEPS, buildGuidePageAnchor } from "../data/buildGuide";
 import { pathForPage, withBase, type Page } from "../routes";
+import { CitationRow, FileCell } from "./Appendix";
 import { DriveVideo } from "./DriveVideo";
 import { Caption, ChapterRow, Container, ExternalLink, HairlineGrid, Label } from "./layout";
 
@@ -408,6 +410,38 @@ export function HomePage({ onPageChange }: HomePageProps) {
                         </HairlineGrid>
                     </ChapterRow>
 
+                    <ChapterRow id="variants" number="06" title="Variants" note="each with its own paper, guide, and files.">
+                        <p className="max-w-[700px]">
+                            A variant keeps Lantern's breathing mechanism and rebuilds the rest around one purpose.
+                        </p>
+                        <HairlineGrid className="mt-8">
+                            <a
+                                href={pathForPage("dofu")}
+                                onClick={go("dofu")}
+                                className="group flex min-w-0 grow flex-wrap gap-px bg-hairline text-ink no-underline hover:text-ink"
+                            >
+                                <img
+                                    src={withBase("/dofu/images/dofu-home.webp")}
+                                    alt="Dofu, a lilac wool-covered robot, held in an older adult's hands in her lap at home"
+                                    loading="lazy"
+                                    className="block aspect-[16/9] min-w-0 grow-[3] basis-[320px] object-cover"
+                                />
+                                <span className="flex min-w-0 grow basis-[220px] flex-col justify-between gap-6 bg-sheet px-5 py-4 group-hover:bg-chrome">
+                                    <span>
+                                        <span className="block font-mono text-xs">lantern / dofu</span>
+                                        <span className="mt-3 block text-[26px] leading-tight">A mindfulness robot for older adults</span>
+                                        <span className="mt-2 block font-mono text-xs text-label">
+                                            {DOFU_VENUE_SHORT.toLowerCase()} · {DOFU_VENUE_PLACE.toLowerCase()}
+                                        </span>
+                                    </span>
+                                    <span aria-hidden="true" className="font-mono">
+                                        →
+                                    </span>
+                                </span>
+                            </a>
+                        </HairlineGrid>
+                    </ChapterRow>
+
                     <ChapterRow
                         id="appendix-a"
                         number="a"
@@ -461,64 +495,9 @@ export function HomePage({ onPageChange }: HomePageProps) {
                         </div>
                     </section>
 
-                    <CitationRow />
+                    <CitationRow letter="c" bibtex={BIBTEX} />
                 </div>
             </Container>
         </main>
-    );
-}
-
-function FileCell({ href, title, meta, download }: { href: string; title: string; meta: string; download?: boolean }) {
-    const external = !download;
-    return (
-        <a
-            href={href}
-            download={download || undefined}
-            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="flex min-w-0 grow basis-[260px] justify-between gap-3 bg-sheet p-6 text-ink no-underline hover:bg-chrome hover:text-ink"
-        >
-            <span>
-                <span className="block text-xl">{title}</span>
-                <span className="block font-mono text-xs text-label">{meta}</span>
-            </span>
-            <span aria-hidden="true" className="font-mono">
-                {download ? "↓" : "↗"}
-            </span>
-        </a>
-    );
-}
-
-function CitationRow() {
-    const [copied, setCopied] = useState(false);
-
-    const copy = () => {
-        navigator.clipboard?.writeText(BIBTEX).then(
-            () => {
-                setCopied(true);
-                setTimeout(() => setCopied(false), 1600);
-            },
-            () => setCopied(false)
-        );
-    };
-
-    return (
-        <section id="appendix-c" className="flex scroll-mt-6 flex-wrap gap-px" aria-labelledby="appendix-c-title">
-            <div className="grow basis-60 bg-sheet px-6 py-8 md:px-7">
-                <Label>c</Label>
-                <h2 id="appendix-c-title" className="mt-1 text-[34px] leading-tight font-normal">
-                    Citation
-                </h2>
-                <button
-                    type="button"
-                    onClick={copy}
-                    className="mt-5 min-h-11 cursor-pointer border border-ink bg-sheet px-4 font-mono text-[13px] text-ink hover:bg-chrome"
-                >
-                    {copied ? "copied" : "copy bibtex"}
-                </button>
-            </div>
-            <div className="min-w-0 grow-[999] basis-[600px] overflow-x-auto bg-sheet px-6 py-8 md:px-10">
-                <pre className="m-0 font-mono text-[13px] leading-relaxed text-ink">{BIBTEX}</pre>
-            </div>
-        </section>
     );
 }

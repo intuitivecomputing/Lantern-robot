@@ -6,11 +6,19 @@ import { Container } from "./layout";
 
 const BAR_LINK = "text-on-dark-label no-underline hover:text-on-dark hover:underline";
 
+interface CollectiveBarProps {
+    /**
+     * Set on a variant's pages (Lantern's /dofu): the volume keeps its number
+     * and links back to the robot's home, and the variant is marked as current.
+     */
+    variant?: { name: string; parentHref: string };
+}
+
 /**
  * Series line above the header: the collective's name, linked to its site, and
  * every robot in it, numbered like volumes. The current robot is marked, not linked.
  */
-export function CollectiveBar() {
+export function CollectiveBar({ variant }: CollectiveBarProps = {}) {
     return (
         <div className="bg-ink text-on-dark-label">
             <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2 font-mono text-xs">
@@ -24,7 +32,14 @@ export function CollectiveBar() {
                             const current = robot.id === CURRENT_ROBOT_ID;
                             return (
                                 <li key={robot.id}>
-                                    {current ? (
+                                    {current && variant ? (
+                                        <span className="text-on-dark">
+                                            <a href={variant.parentHref} className={BAR_LINK}>
+                                                {volume} · {robot.name}
+                                            </a>{" "}
+                                            / <span aria-current="page">{variant.name}</span>
+                                        </span>
+                                    ) : current ? (
                                         <span aria-current="page" className="text-on-dark">
                                             {volume} · {robot.name}
                                         </span>
