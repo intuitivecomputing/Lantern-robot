@@ -79,7 +79,7 @@ export const bomCategories: BomCategory[] = [
         id: "fasteners",
         label: "Fasteners",
         items: [
-            { partName: "Pan head screw", spec: "M3 × 10", quantity: "11", unitPrice: 0.0426, subtotal: 0.4686, ...mcmaster("92005A122") },
+            { partName: "Pan head screw", spec: "M3 × 10", quantity: "11", unitPrice: 0.0426, subtotal: 0.4686, ...mcmaster("92005A120") },
             { partName: "Pan head screw", spec: "M3 × 20", quantity: "5", unitPrice: 0.0514, subtotal: 0.257, ...mcmaster("92005A128") },
             { partName: "Hex nut", spec: "M3", quantity: "14", unitPrice: 0.0281, subtotal: 0.3934, vendor: "McMaster", link: "https://www.mcmaster.com/products/nuts/hex-nuts-2~/?s=m3+nuts" },
             { partName: "Heat-set insert", spec: "M3 × 5", quantity: "2", unitPrice: 0.1798, subtotal: 0.3596, ...amazon("B0CS6VZYL8") },
